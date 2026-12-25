@@ -2,6 +2,10 @@
 
 A .NET 10 app with pages in plain HTML and Bootstrap 5.3. One command starts the API and the site together, without Node.js. You get a landing page, accounts, teams with roles, a project tracker as the example, tests and Docker. MIT licensed.
 
+**[Live demo](https://demo.softzivo.com/starter-lite-bootstrap/)** · [Product page](https://softzivo.com/products/starter-lite-bootstrap)
+
+[![The landing page of the sample product](.github/screenshot.png)](https://demo.softzivo.com/starter-lite-bootstrap/)
+
 - **Accounts:** register, log in, log out, forgotten password, change password. Passwords are hashed, the session is an HttpOnly cookie, five wrong passwords lock an account for 5 minutes, and a new password logs out every other device.
 - **Teams:** owners invite people with a link, change roles and remove members. A team always keeps an owner. Nobody can reach another team's data.
 - **Projects and tasks:** status, date, lead, progress, search, filters and paging.
@@ -120,6 +124,10 @@ With Docker, set `WEB_URL`, `SECURE_COOKIES` and the `EMAIL_…` values from `do
 - SQLite suits one server. For more, change the EF Core provider and create new migrations.
 - New accounts don't confirm their email address.
 - A person belongs to one team. Removing them deletes their account.
+
+## Other versions
+
+The same design is available for [Next.js](https://github.com/softzivo/softzivo-starter-lite), [Vue](https://github.com/softzivo/softzivo-starter-lite-vue) and [Angular](https://github.com/softzivo/softzivo-starter-lite-angular).
 
 ## License
 
