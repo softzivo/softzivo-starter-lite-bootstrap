@@ -1,0 +1,16 @@
+{% extends "layouts/enter.njk" %}
+{% block title %}Create your account{% endblock %}
+{% block heading %}Create your account{% endblock %}
+{% block intro %}You get a team of your own. Invite the others when you are in.{% endblock %}
+
+{% block content %}
+<form class="form" method="post" data-form="register">
+  {{ ui.field("name", "Name", attributes='autocomplete="name" maxlength="100" required') }}
+  {{ ui.email() }}
+  {{ ui.newPassword() }}
+  {{ ui.formEnd("Create account") }}
+</form>
+<p class="text-body-secondary mt-4 mb-0">
+  Already have an account? <a class="text-link" href="{{ base }}login">Log in</a>
+</p>
+{% endblock %}

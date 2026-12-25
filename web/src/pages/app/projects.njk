@@ -1,0 +1,32 @@
+{% extends "layouts/app.njk" %}
+{% block title %}Projects{% endblock %}
+{% block script %}projects{% endblock %}
+
+{% block page %}
+{% call ui.pageTitle("Projects") %}{{ ui.newProject() }}{% endcall %}
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-4 pt-2">
+  <nav class="filters" id="filters" aria-label="Status">
+    <a href="{{ base }}app/projects" data-status="">All</a>
+    <a href="{{ base }}app/projects?status=active" data-status="active">Active</a>
+    <a href="{{ base }}app/projects?status=planned" data-status="planned">Planned</a>
+    <a href="{{ base }}app/projects?status=done" data-status="done">Finished</a>
+  </nav>
+  {# A plain form: the search ends up in the address. #}
+  <form class="search" id="search-form" role="search">
+    <input type="hidden" name="status">
+    {{ icon("search") }}
+    <input class="form-control" type="search" name="search" aria-label="Search projects" placeholder="Search" maxlength="120">
+  </form>
+</div>
+<section class="panel mt-3">
+  <p class="fs-5 text-body-secondary py-4 mb-0" id="no-projects" hidden></p>
+  <ul class="rows" id="projects"></ul>
+</section>
+<div id="pages"></div>
+{% endblock %}
+
+{% block dialog %}
+{% set dialogTitle = "New project" %}
+{% set dialogButton = "Add project" %}
+{% include "partials/project-dialog.njk" %}
+{% endblock %}

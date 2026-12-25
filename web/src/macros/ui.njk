@@ -1,0 +1,53 @@
+{# Parts that more than one page uses. #}
+
+{% macro pageTitle(title, intro="", id="") %}
+<div class="page-title">
+  <div>
+    <h1 {% if id %}id="{{ id }}-title"{% endif %}>{{ title }}</h1>
+    {% if intro %}<p>{{ intro }}</p>{% endif %}
+  </div>
+  {% if caller %}{{ caller() }}{% endif %}
+</div>
+{% endmacro %}
+
+{# A label, a list or text box, and the note under it. The note shows the hint, or what is wrong. #}
+{% macro fieldFrame(name, label, hint="") %}
+<div>
+  <label class="form-label" for="{{ name }}">{{ label }}</label>
+  {{ caller() }}
+  <p class="form-text" id="{{ name }}-note">{{ hint }}</p>
+</div>
+{% endmacro %}
+
+{# `name` is the API's name for the field. `attributes` goes to the input as it is. #}
+{% macro field(name, label, type="text", hint="", attributes="") %}
+<div>
+  <label class="form-label" for="{{ name }}">{{ label }}</label>
+  <input class="form-control" type="{{ type }}" id="{{ name }}" name="{{ name }}" aria-describedby="{{ name }}-note" {{ attributes | safe }}>
+  <p class="form-text" id="{{ name }}-note">{{ hint }}</p>
+</div>
+{% endmacro %}
+
+{% macro email(attributes='autocomplete="email" required') %}
+{{ field("email", "Email", type="email", attributes='maxlength="254" ' + attributes) }}
+{% endmacro %}
+
+{% macro newPassword(name="password", label="Password") %}
+{{ field(name, label, type="password", hint="At least 10 characters", attributes='autocomplete="new-password" minlength="10" maxlength="128" required') }}
+{% endmacro %}
+
+{# What went wrong or that it worked, and the button that sends the form. #}
+{% macro formEnd(label, tone="primary") %}
+<p class="mb-0" role="alert" data-message></p>
+<button class="btn btn-{{ tone }}" type="submit">{{ label }}</button>
+{% endmacro %}
+
+{# The same for a form that stays open: the message comes last. #}
+{% macro formSave(label, tone="outline-secondary") %}
+<button class="btn btn-{{ tone }}" type="submit">{{ label }}</button>
+<p class="mb-0" role="status" data-message></p>
+{% endmacro %}
+
+{% macro newProject() %}
+<button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#project-dialog">New project</button>
+{% endmacro %}

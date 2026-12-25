@@ -1,0 +1,12 @@
+{% extends "layouts/enter.njk" %}
+{% block title %}Forgot your password?{% endblock %}
+{% block heading %}Forgot your password?{% endblock %}
+{% block intro %}Enter your email and we’ll send you a link to choose a new one.{% endblock %}
+
+{% block content %}
+<p class="fs-5 mb-0" id="sent" role="status"></p>
+<form class="form" method="post" data-form="forgot">
+  {{ ui.email() }}
+  {{ ui.formEnd("Send the link") }}
+</form>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "layouts/app.njk" %}
+{% block title %}Project{% endblock %}
+{% block script %}project{% endblock %}
+
+{% block page %}
+<a class="back" href="{{ base }}app/projects">Projects</a>
+<div class="page-title">
+  <div>
+    <h1 id="project-name"></h1>
+    <p id="project-note"></p>
+  </div>
+  <div>
+    <div class="d-flex flex-wrap gap-2">
+      <button class="btn btn-outline-secondary" type="button" data-bs-toggle="modal" data-bs-target="#project-dialog">Change project</button>
+      <div id="delete"></div>
+    </div>
+    <p class="text-danger mb-0" id="delete-message" role="alert"></p>
+  </div>
+</div>
+<div class="panels">
+  <section class="panel wide">
+    <h2>Tasks</h2>
+    <p class="text-body-secondary mb-0" id="no-tasks" hidden>No tasks yet. Write the first step below.</p>
+    <ul class="rows" id="tasks"></ul>
+    <form class="mt-3 pt-1" id="task-form" method="post">
+      <div class="d-flex gap-3">
+        <input class="form-control" id="title" name="title" aria-label="New task" placeholder="Next step" maxlength="200" required autocomplete="off">
+        <button class="btn btn-outline-secondary flex-shrink-0" type="submit">Add task</button>
+      </div>
+      <p class="mb-0" role="alert" data-message></p>
+    </form>
+    <p class="text-danger mb-0" id="task-message" role="alert"></p>
+  </section>
+  <section class="panel">
+    <h2>About</h2>
+    <dl class="facts">
+      <dt>Status</dt>
+      <dd id="project-status"></dd>
+      <dt>Progress</dt>
+      <dd id="project-progress"></dd>
+      <dt>Date</dt>
+      <dd id="project-due"></dd>
+      <dt>Lead</dt>
+      <dd class="d-flex align-items-center gap-2" id="project-lead"></dd>
+      <dt>Added</dt>
+      <dd id="project-added"></dd>
+    </dl>
+  </section>
+</div>
+{% endblock %}
+
+{% block dialog %}
+{% set dialogTitle = "Change project" %}
+{% set dialogButton = "Save changes" %}
+{% include "partials/project-dialog.njk" %}
+{% endblock %}

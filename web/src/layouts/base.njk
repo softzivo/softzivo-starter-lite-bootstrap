@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block fullTitle %}{% block title %}{% endblock %} | {{ brand }}{% endblock %}</title>
+    <meta name="description" content="Projects, tasks and dates for small teams, in one calm place.">
+    {# Invite and reset links hold a secret in their address. It must not travel on to other sites. #}
+    <meta name="referrer" content="same-origin">
+    <link rel="icon" href="{{ base }}favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ base }}assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ base }}assets/css/theme.css">
+    {# In the head, so a dark page never flashes white. #}
+    <script src="{{ base }}assets/js/color-mode.js"></script>
+    {% block scripts %}{% endblock %}
+  </head>
+  <body class="{% block look %}{% endblock %}">
+    {% block body %}{% endblock %}
+  </body>
+</html>

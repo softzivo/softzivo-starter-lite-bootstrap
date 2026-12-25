@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Plumline: keep every project straight</title>
+    <meta name="description" content="Projects, tasks and dates for small teams, in one calm place." />
+    <meta name="referrer" content="same-origin" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/assets/css/theme.css" />
+    <script src="/assets/js/color-mode.js"></script>
+  </head>
+  <body>
+    <div class="hero">
+      <svg class="plumb d-none d-lg-block" viewBox="0 0 120 640" aria-hidden="true">
+        <path d="M60 0V500" stroke="var(--petal)" stroke-width="3" />
+        <rect x="42" y="486" width="36" height="20" rx="5" fill="var(--petal)" />
+        <path d="M26 506H94L60 636Z" fill="var(--brass)" />
+        <path d="M60 506H94L60 636Z" fill="#b97f22" />
+      </svg>
+      <header class="container d-flex align-items-center justify-content-between gap-3 py-3">
+        <a href="/">
+          <span class="logo">
+            <svg viewBox="0 0 20 28" width="20" height="28" aria-hidden="true">
+              <path d="M10 0V12" stroke="currentColor" stroke-width="2.5" />
+              <path d="M3 11H17L10 28Z" fill="currentColor" />
+            </svg>
+            Plumline
+          </span>
+        </a>
+        <nav class="hero-nav" aria-label="Main">
+          <a class="d-none d-sm-inline-flex" href="#features">What it does</a>
+          <a class="d-none d-sm-inline-flex" href="#plans">Plans</a>
+          <a class="px-2" href="/login">Log in</a>
+        </nav>
+      </header>
+      <div class="container hero-text">
+        <h1>Keep every project straight.</h1>
+        <p>
+          Projects, tasks and dates for small teams. One calm list that everyone trusts, so nobody has to ask how it’s
+          going.
+        </p>
+        <div class="d-flex flex-wrap align-items-center column-gap-4 row-gap-2">
+          <a class="btn btn-lg btn-light" href="/register">Start for free</a>
+          <a class="hero-more" href="#features">See what it does</a>
+        </div>
+        <div class="preview" role="img" aria-label="The project list in Plumline with four projects. One is late.">
+          <div class="d-flex align-items-center justify-content-between">
+            <span class="fs-2 fw-bold tight">Projects</span>
+            <span class="btn btn-primary">New project</span>
+          </div>
+          <div class="rows preview-rows">
+            <div class="project-row">
+              <span class="d-flex align-items-center gap-2 fs-5 fw-semibold"
+                ><span class="avatar avatar-sm" style="background-color: #8a4b12" aria-hidden="true">NH</span> New
+                booking page</span
+              >
+              <span class="project-row-status"
+                ><span class="badge bg-primary-subtle text-primary-emphasis">Active</span></span
+              >
+              <span class="d-none d-md-block">
+                <span class="d-flex align-items-center gap-3">
+                  <span class="progress flex-grow-1" aria-hidden="true">
+                    <span class="progress-bar" style="width: 80%"></span>
+                  </span>
+                  <span class="small text-nowrap text-body-secondary number">4 of 5</span>
+                </span>
+              </span>
+              <span class="d-none d-md-block text-end small fw-semibold text-danger">Was due 3 Apr</span>
+            </div>
+            <div class="project-row">
+              <span class="d-flex align-items-center gap-2 fs-5 fw-semibold"
+                ><span class="avatar avatar-sm" style="background-color: #7a2467" aria-hidden="true">AW</span> Move to
+                the new office</span
+              >
+              <span class="project-row-status"
+                ><span class="badge bg-primary-subtle text-primary-emphasis">Active</span></span
+              >
+              <span class="d-none d-md-block">
+                <span class="d-flex align-items-center gap-3">
+                  <span class="progress flex-grow-1" aria-hidden="true">
+                    <span class="progress-bar" style="width: 66.66666666666666%"></span>
+                  </span>
+                  <span class="small text-nowrap text-body-secondary number">4 of 6</span>
+                </span>
+              </span>
+              <span class="d-none d-md-block text-end small text-body-secondary">Due 14 Apr</span>
+            </div>
+            <div class="project-row">
+              <span class="d-flex align-items-center gap-2 fs-5 fw-semibold"
+                ><span class="avatar avatar-sm" style="background-color: #a03a3a" aria-hidden="true">JB</span> Spring
+                catalogue</span
+              >
+              <span class="project-row-status"
+                ><span class="badge bg-primary-subtle text-primary-emphasis">Active</span></span
+              >
+              <span class="d-none d-md-block">
+                <span class="d-flex align-items-center gap-3">
+                  <span class="progress flex-grow-1" aria-hidden="true">
+                    <span class="progress-bar" style="width: 80%"></span>
+                  </span>
+                  <span class="small text-nowrap text-body-secondary number">4 of 5</span>
+                </span>
+              </span>
+              <span class="d-none d-md-block text-end small text-body-secondary">Due 28 Apr</span>
+            </div>
+            <div class="project-row">
+              <span class="d-flex align-items-center gap-2 fs-5 fw-semibold"
+                ><span class="avatar avatar-sm" style="background-color: #7a2467" aria-hidden="true">AW</span> Hire a
+                second designer</span
+              >
+              <span class="project-row-status"
+                ><span class="badge bg-warning-subtle text-warning-emphasis">Planned</span></span
+              >
+              <span class="d-none d-md-block">
+                <span class="d-flex align-items-center gap-3">
+                  <span class="progress flex-grow-1" aria-hidden="true">
+                    <span class="progress-bar" style="width: 33.33333333333333%"></span>
+                  </span>
+                  <span class="small text-nowrap text-body-secondary number">1 of 3</span>
+                </span>
+              </span>
+              <span class="d-none d-md-block text-end small text-body-secondary">Due 30 May</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <main>
+      <section class="container section features" id="features" aria-label="What it does">
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <h2 class="section-title">See what’s late before it hurts</h2>
+            <p>
+              The overview puts the next dates on top and marks the ones that slipped. Open it with your coffee and know
+              where to look first.
+            </p>
+          </div>
+          <div class="col-lg-6" aria-hidden="true">
+            <div class="picture">
+              <div class="picture-card rows py-0">
+                <div class="d-flex align-items-center justify-content-between gap-3 py-3">
+                  <span class="fw-semibold">New booking page</span>
+                  <span class="small text-nowrap fw-semibold text-danger">Was due 3 Apr</span>
+                </div>
+                <div class="d-flex align-items-center justify-content-between gap-3 py-3">
+                  <span class="fw-semibold">Move to the new office</span>
+                  <span class="small text-nowrap text-body-secondary">Due 14 Apr</span>
+                </div>
+                <div class="d-flex align-items-center justify-content-between gap-3 py-3">
+                  <span class="fw-semibold">Spring catalogue</span>
+                  <span class="small text-nowrap text-body-secondary">Due 28 Apr</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6 order-lg-last">
+            <h2 class="section-title">Break it into steps</h2>
+            <p>
+              Every project is a short list of tasks. Tick one off and the bar moves, for you and for everybody else.
+            </p>
+          </div>
+          <div class="col-lg-6" aria-hidden="true">
+            <div class="picture">
+              <div class="picture-card">
+                <span class="fs-5 fw-bold tight">Spring catalogue</span>
+                <div class="my-3">
+                  <span class="d-flex align-items-center gap-3">
+                    <span class="progress flex-grow-1" aria-hidden="true">
+                      <span class="progress-bar" style="width: 80%"></span>
+                    </span>
+                    <span class="small text-nowrap text-body-secondary number">4 of 5</span>
+                  </span>
+                </div>
+                <div class="step done">
+                  <span
+                    ><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M20 6 9 17l-5-5" /></svg
+                  ></span>
+                  Choose the products
+                </div>
+                <div class="step done">
+                  <span
+                    ><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M20 6 9 17l-5-5" /></svg
+                  ></span>
+                  Take the photos
+                </div>
+                <div class="step done">
+                  <span
+                    ><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M20 6 9 17l-5-5" /></svg
+                  ></span>
+                  Write the texts
+                </div>
+                <div class="step done">
+                  <span
+                    ><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M20 6 9 17l-5-5" /></svg
+                  ></span>
+                  Check the prices
+                </div>
+                <div class="step"><span></span> Send to the printer</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row g-4 align-items-center">
+          <div class="col-lg-6">
+            <h2 class="section-title">Everyone knows who did what</h2>
+            <p>
+              Invite your team with a link. The history shows each change with a name next to it, so a question takes
+              one glance.
+            </p>
+          </div>
+          <div class="col-lg-6" aria-hidden="true">
+            <div class="picture">
+              <div class="picture-card activity">
+                <div class="d-flex gap-3">
+                  <span class="avatar avatar-sm" style="background-color: #8a4b12" aria-hidden="true">NH</span>
+                  <span class="lh-sm">
+                    <span class="fw-semibold">Noor Hadad</span> ticked off
+                    <span class="fw-semibold">Try it with real bookings</span>
+                    <span class="d-block small text-body-secondary">12 minutes ago</span>
+                  </span>
+                </div>
+                <div class="d-flex gap-3">
+                  <span class="avatar avatar-sm" style="background-color: #a03a3a" aria-hidden="true">JB</span>
+                  <span class="lh-sm">
+                    <span class="fw-semibold">Jonas Berg</span> joined the team <span class="fw-semibold"></span>
+                    <span class="d-block small text-body-secondary">2 hours ago</span>
+                  </span>
+                </div>
+                <div class="d-flex gap-3">
+                  <span class="avatar avatar-sm" style="background-color: #7a2467" aria-hidden="true">AW</span>
+                  <span class="lh-sm">
+                    <span class="fw-semibold">Ada Winter</span> added the project
+                    <span class="fw-semibold">Hire a second designer</span>
+                    <span class="d-block small text-body-secondary">yesterday</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="tinted" id="plans" aria-labelledby="plans-title">
+        <div class="container section">
+          <h2 class="section-title" id="plans-title">Two plans, no surprises</h2>
+          <ul class="plans">
+            <li class="plan">
+              <h3>Free</h3>
+              <p class="plan-price"><span>$0</span> for as long as you like</p>
+              <ul>
+                <li>
+                  <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  Up to 3 people
+                </li>
+                <li>
+                  <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  Unlimited projects
+                </li>
+                <li>
+                  <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  30 days of history
+                </li>
+              </ul>
+              <a class="btn btn-primary" href="/register">Start for free</a>
+            </li>
+            <li class="plan plan-main">
+              <h3>Team</h3>
+              <p class="plan-price"><span>$6</span> per person each month</p>
+              <ul>
+                <li>
+                  <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  As many people as you need
+                </li>
+                <li>
+                  <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  Owners and members
+                </li>
+                <li>
+                  <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  The full history
+                </li>
+                <li>
+                  <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  Answers within a day
+                </li>
+              </ul>
+              <a class="btn btn-lg btn-light" href="/register">Start with your team</a>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="container section questions" aria-labelledby="questions-title">
+        <h2 class="section-title" id="questions-title">Good to know</h2>
+        <dl>
+          <dt>Do I need to install anything?</dt>
+          <dd>No. It runs in the browser, on a phone too.</dd>
+          <dt>Who can see our projects?</dt>
+          <dd>Only the people in your team. Every request is checked on the server.</dd>
+          <dt>What happens when someone leaves?</dt>
+          <dd>An owner removes them and their access ends at once. Their projects stay with the team.</dd>
+        </dl>
+      </section>
+    </main>
+    <footer class="footer">
+      <div class="container">
+        <p class="footer-title">Hang up your first project today.</p>
+        <a class="btn btn-lg btn-light" href="/register">Start for free</a>
+        <div class="footer-end">
+          <span class="logo">
+            <svg viewBox="0 0 20 28" width="20" height="28" aria-hidden="true">
+              <path d="M10 0V12" stroke="currentColor" stroke-width="2.5" />
+              <path d="M3 11H17L10 28Z" fill="currentColor" />
+            </svg>
+            Plumline
+          </span>
+          <a href="/login">Log in</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

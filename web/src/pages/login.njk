@@ -1,0 +1,15 @@
+{% extends "layouts/enter.njk" %}
+{% block title %}Log in{% endblock %}
+{% block heading %}Log in{% endblock %}
+
+{% block content %}
+<form class="form" method="post" data-form="login">
+  {{ ui.email() }}
+  {{ ui.field("password", "Password", type="password", attributes='autocomplete="current-password" maxlength="128" required') }}
+  {{ ui.formEnd("Log in") }}
+</form>
+<div class="d-flex flex-wrap justify-content-between column-gap-4 row-gap-2 mt-4">
+  <a class="text-link" href="{{ base }}register">Create an account</a>
+  <a class="text-link" href="{{ base }}forgot">Forgot your password?</a>
+</div>
+{% endblock %}

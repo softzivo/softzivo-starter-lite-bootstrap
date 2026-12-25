@@ -1,0 +1,41 @@
+{# The menu on the left. On a phone it opens from a button. Its entries are in src/content.mjs. #}
+<header class="side">
+  <div class="d-flex align-items-center justify-content-between px-lg-2">
+    <a class="side-logo" href="{{ base }}app">{% include "partials/logo.njk" %}</a>
+    <button
+      class="side-toggle collapsed d-lg-none"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#menu"
+      aria-expanded="false"
+      aria-controls="menu"
+    >
+      {{ icon("menu") }}{{ icon("x") }} Menu
+    </button>
+  </div>
+  <div class="collapse" id="menu">
+    <nav aria-label="Main">
+      <ul class="nav nav-pills flex-column gap-1">
+        {% for item in menu %}
+        {% set here = page == item.page or (page == "app/projects/[id]" and item.page == "app/projects") %}
+        <li>
+          <a class="nav-link {{ "active" if here else "" }}" href="{{ base }}{{ item.href }}" {% if here %}aria-current="page"{% endif %}>
+            {{ icon(item.icon) }} {{ item.label }}
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <div class="side-end">
+      <div class="d-flex align-items-center gap-3 px-2">
+        <span id="menu-avatar"></span>
+        <p class="flex-fill lh-sm mb-0 overflow-hidden">
+          <span class="d-block text-truncate fw-semibold" id="menu-name"></span>
+          <span class="d-block text-truncate small text-body-secondary" id="menu-team"></span>
+        </p>
+        <button class="btn btn-icon" type="button" id="log-out" aria-label="Log out" title="Log out">{{ icon("log-out") }}</button>
+      </div>
+      <p class="text-danger px-2 mb-0" id="log-out-message" role="alert"></p>
+    </div>
+  </div>
+</header>

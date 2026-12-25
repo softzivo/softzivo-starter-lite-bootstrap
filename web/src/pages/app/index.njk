@@ -1,0 +1,56 @@
+{% extends "layouts/app.njk" %}
+{% block title %}Overview{% endblock %}
+{% block script %}overview{% endblock %}
+
+{% block page %}
+<section id="welcome" hidden>
+  {{ ui.pageTitle("Welcome", "Add your first project, or look around with sample ones. You can delete them later.", id="welcome") }}
+  <div class="d-flex flex-wrap align-items-center gap-3 mt-4 pt-2">
+    {{ ui.newProject() }}
+    <button class="btn btn-outline-secondary" type="button" id="add-samples">Fill with sample projects</button>
+    <p class="text-danger mb-0" id="samples-message" role="alert"></p>
+  </div>
+</section>
+
+<section id="summary" hidden>
+  <div class="page-title">
+    <div>
+      <h1 id="hello-title">Hello</h1>
+      <p id="open-tasks"></p>
+    </div>
+    {{ ui.newProject() }}
+  </div>
+  <div class="panels overview">
+    <ul class="figures">
+      <li><a class="stretched-link" href="{{ base }}app/projects?status=active">Active projects</a> <span id="count-active"></span></li>
+      <li><a class="stretched-link" href="{{ base }}app/projects?status=planned">Planned</a> <span id="count-planned"></span></li>
+      <li><a class="stretched-link" href="{{ base }}app/projects?status=done">Finished</a> <span id="count-done"></span></li>
+    </ul>
+    <section class="panel wide">
+      <h2 id="weeks-title"></h2>
+      <ol class="weeks" id="weeks"></ol>
+    </section>
+    <section class="panel wide">
+      <div class="panel-title">
+        <h2>Next dates</h2>
+        <a href="{{ base }}app/projects">All projects</a>
+      </div>
+      <p class="text-body-secondary mb-0" id="no-dates" hidden>No open project has a date.</p>
+      <ul class="rows" id="next-dates"></ul>
+    </section>
+    <section class="panel">
+      <div class="panel-title">
+        <h2>Latest</h2>
+        <a href="{{ base }}app/activity">All</a>
+      </div>
+      <ul class="activity" id="latest"></ul>
+    </section>
+  </div>
+</section>
+{% endblock %}
+
+{% block dialog %}
+{% set dialogTitle = "New project" %}
+{% set dialogButton = "Add project" %}
+{% include "partials/project-dialog.njk" %}
+{% endblock %}

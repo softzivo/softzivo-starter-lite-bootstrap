@@ -1,0 +1,26 @@
+{# The frame of every page you see without an account. #}
+{% extends "layouts/base.njk" %}
+{% import "macros/ui.njk" as ui %}
+
+{% block scripts %}<script src="{{ base }}assets/js/pages/enter.js" type="module"></script>{% endblock %}
+
+{% block body %}
+<div class="enter">
+  <div class="enter-side">
+    <a href="{{ base }}">{% include "partials/logo.njk" %}</a>
+    <p class="d-none d-lg-block">One thread, straight down, from plan to finished.</p>
+    <svg class="plumb d-none d-lg-block" viewBox="0 0 80 600" aria-hidden="true">
+      <path d="M40 0V500" stroke="var(--petal)" stroke-width="3" />
+      <path d="M18 500H62L40 598Z" fill="var(--brass)" />
+      <rect x="24" y="484" width="32" height="16" rx="4" fill="var(--petal)" />
+    </svg>
+  </div>
+  <main>
+    <div class="enter-card" id="card" {{ "hidden" if page == "join/[secret]" else "" }}>
+      <h1 id="title">{% block heading %}{% endblock %}</h1>
+      <p class="fs-5 text-body-secondary mt-3 mb-0" id="intro">{% block intro %}{% endblock %}</p>
+      <div class="mt-4 pt-2">{% block content %}{% endblock %}</div>
+    </div>
+  </main>
+</div>
+{% endblock %}

@@ -1,0 +1,138 @@
+{# The landing page. Its texts are in src/content.mjs. #}
+{% extends "layouts/base.njk" %}
+
+{% block fullTitle %}{{ brand }}: keep every project straight{% endblock %}
+
+{% block body %}
+<div class="hero">
+  {# The one ornament: a thread from the top edge with a brass weight. #}
+  <svg class="plumb d-none d-lg-block" viewBox="0 0 120 640" aria-hidden="true">
+    <path d="M60 0V500" stroke="var(--petal)" stroke-width="3" />
+    <rect x="42" y="486" width="36" height="20" rx="5" fill="var(--petal)" />
+    <path d="M26 506H94L60 636Z" fill="var(--brass)" />
+    <path d="M60 506H94L60 636Z" fill="#b97f22" />
+  </svg>
+  <header class="container d-flex align-items-center justify-content-between gap-3 py-3">
+    <a href="{{ base }}">{% include "partials/logo.njk" %}</a>
+    <nav class="hero-nav" aria-label="Main">
+      <a class="d-none d-sm-inline-flex" href="#features">What it does</a>
+      <a class="d-none d-sm-inline-flex" href="#plans">Plans</a>
+      <a class="px-2" href="{{ base }}login">Log in</a>
+    </nav>
+  </header>
+  <div class="container hero-text">
+    <h1>{{ hero.title }}</h1>
+    <p>{{ hero.text }}</p>
+    <div class="d-flex flex-wrap align-items-center column-gap-4 row-gap-2">
+      <a class="btn btn-lg btn-light" href="{{ base }}register">Start for free</a>
+      <a class="hero-more" href="#features">See what it does</a>
+    </div>
+    <div class="preview" role="img" aria-label="The project list in {{ brand }} with four projects. One is late.">
+      <div class="d-flex align-items-center justify-content-between">
+        <span class="fs-2 fw-bold tight">Projects</span>
+        <span class="btn btn-primary">New project</span>
+      </div>
+      <div class="rows preview-rows">
+        {% for p in sample %}
+        <div class="project-row">
+          <span class="d-flex align-items-center gap-2 fs-5 fw-semibold">{{ avatar(p.lead, "sm") }} {{ p.name }}</span>
+          <span class="project-row-status">{{ statusLabel(p.status) }}</span>
+          <span class="d-none d-md-block">{{ progress(p.done, p.total) }}</span>
+          <span class="d-none d-md-block text-end small {{ "fw-semibold text-danger" if p.late else "text-body-secondary" }}">{{ p.due }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="container section features" id="features" aria-label="What it does">
+    {% for f in features %}
+    <div class="row g-4 align-items-center">
+      <div class="col-lg-6 {{ "order-lg-last" if loop.index0 % 2 else "" }}">
+        <h2 class="section-title">{{ f.title }}</h2>
+        <p>{{ f.text }}</p>
+      </div>
+      <div class="col-lg-6" aria-hidden="true">
+        <div class="picture">
+          {% if loop.index0 == 0 %}
+          <div class="picture-card rows py-0">
+            {% for p in sample.slice(0, 3) %}
+            <div class="d-flex align-items-center justify-content-between gap-3 py-3">
+              <span class="fw-semibold">{{ p.name }}</span>
+              <span class="small text-nowrap {{ "fw-semibold text-danger" if p.late else "text-body-secondary" }}">{{ p.due }}</span>
+            </div>
+            {% endfor %}
+          </div>
+          {% elif loop.index0 == 1 %}
+          <div class="picture-card">
+            <span class="fs-5 fw-bold tight">Spring catalogue</span>
+            <div class="my-3">{{ progress(4, 5) }}</div>
+            {% for step in steps %}
+            <div class="step {{ "done" if not loop.last else "" }}">
+              <span>{% if not loop.last %}{{ icon("check", 16) }}{% endif %}</span> {{ step }}
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="picture-card activity">
+            {% for line in story %}
+            <div class="d-flex gap-3">
+              {{ avatar(line.who, "sm") }}
+              <span class="lh-sm">
+                <span class="fw-semibold">{{ line.who }}</span> {{ line.did }} <span class="fw-semibold">{{ line.what }}</span>
+                <span class="d-block small text-body-secondary">{{ line.when }}</span>
+              </span>
+            </div>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section class="tinted" id="plans" aria-labelledby="plans-title">
+    <div class="container section">
+      <h2 class="section-title" id="plans-title">Two plans, no surprises</h2>
+      <ul class="plans">
+        {% for p in plans %}
+        <li class="plan {{ "plan-main" if p.main else "" }}">
+          <h3>{{ p.name }}</h3>
+          <p class="plan-price"><span>{{ p.price }}</span> {{ p.note }}</p>
+          <ul>
+            {% for item in p.includes %}
+            <li>{{ icon("check") }} {{ item }}</li>
+            {% endfor %}
+          </ul>
+          <a class="btn {{ "btn-lg btn-light" if p.main else "btn-primary" }}" href="{{ base }}register">{{ p.button }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section questions" aria-labelledby="questions-title">
+    <h2 class="section-title" id="questions-title">Good to know</h2>
+    <dl>
+      {% for q in questions %}
+      <dt>{{ q.question }}</dt>
+      <dd>{{ q.answer }}</dd>
+      {% endfor %}
+    </dl>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p class="footer-title">Hang up your first project today.</p>
+    <a class="btn btn-lg btn-light" href="{{ base }}register">Start for free</a>
+    <div class="footer-end">
+      {% include "partials/logo.njk" %}
+      <a href="{{ base }}login">Log in</a>
+    </div>
+  </div>
+</footer>
+{% endblock %}

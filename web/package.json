@@ -1,0 +1,25 @@
+{
+  "name": "softzivo-starter-lite-bootstrap",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node --watch-path=src build.mjs",
+    "format": "prettier --write src build.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/schibsted-grotesk": "^5.2.0",
+    "bootstrap": "^5.3.9",
+    "lucide-static": "^1.96.0",
+    "nunjucks": "^3.2.4",
+    "prettier": "^3.10.3"
+  },
+  "prettier": {
+    "printWidth": 120
+  }
+}

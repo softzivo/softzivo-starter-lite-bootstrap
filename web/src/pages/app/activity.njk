@@ -1,0 +1,11 @@
+{% extends "layouts/app.njk" %}
+{% block title %}Activity{% endblock %}
+{% block script %}activity{% endblock %}
+
+{% block page %}
+{{ ui.pageTitle("Activity", "Who did what, newest first") }}
+<div class="narrow">
+  <section class="panel"><ul class="activity" id="activity"></ul></section>
+  <div id="pages"></div>
+</div>
+{% endblock %}

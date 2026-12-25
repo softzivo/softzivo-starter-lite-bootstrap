@@ -1,0 +1,33 @@
+{# The form for a project. src/js/lib/project-form.js fills and sends it. `dialogTitle` and `dialogButton` come from the page. #}
+<div class="modal" id="project-dialog" tabindex="-1" aria-labelledby="project-dialog-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title" id="project-dialog-title">{{ dialogTitle }}</h2>
+        <button class="btn btn-icon" type="button" data-bs-dismiss="modal" aria-label="Close">{{ icon("x") }}</button>
+      </div>
+      <form class="modal-body form" method="post">
+        {{ ui.field("name", "Name", attributes='maxlength="120" required') }}
+        {% call ui.fieldFrame("note", "Note (optional)") %}
+        <textarea class="form-control" id="note" name="note" rows="3" maxlength="1000" aria-describedby="note-note"></textarea>
+        {% endcall %}
+        <div class="row g-3">
+          <div class="col-sm-6">
+            {% call ui.fieldFrame("status", "Status") %}
+            <select class="form-select" id="status" name="status" aria-describedby="status-note">
+              <option value="planned">Planned</option>
+              <option value="active">Active</option>
+              <option value="done">Finished</option>
+            </select>
+            {% endcall %}
+          </div>
+          <div class="col-sm-6">{{ ui.field("dueOn", "Due (optional)", type="date") }}</div>
+        </div>
+        {% call ui.fieldFrame("leadId", "Lead") %}
+        <select class="form-select" id="leadId" name="leadId" aria-describedby="leadId-note"></select>
+        {% endcall %}
+        {{ ui.formEnd(dialogButton) }}
+      </form>
+    </div>
+  </div>
+</div>

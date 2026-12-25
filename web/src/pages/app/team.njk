@@ -1,0 +1,57 @@
+{% extends "layouts/app.njk" %}
+{% block title %}Team{% endblock %}
+{% block script %}team{% endblock %}
+
+{% block page %}
+<div class="page-title">
+  <div>
+    <h1 id="team-title"></h1>
+    <p id="team-size"></p>
+  </div>
+</div>
+<div class="panels team">
+  <div class="stack">
+    <section class="panel">
+      <h2>People</h2>
+      <ul class="rows" id="members"></ul>
+    </section>
+    <section class="panel" id="invites-panel" hidden>
+      <h2>Waiting for an answer</h2>
+      <ul class="rows" id="invites"></ul>
+      <p class="text-danger mb-0" id="invites-message" role="alert"></p>
+    </section>
+  </div>
+  <div class="stack" id="owner-tools" hidden>
+    <section class="panel">
+      <h2>Invite someone</h2>
+      <form class="form" id="invite-form" method="post">
+        {{ ui.email('required autocomplete="off"') }}
+        {% call ui.fieldFrame("role", "Role", "Owners manage the team and delete projects") %}
+        <select class="form-select" id="role" name="role" aria-describedby="role-note">
+          <option value="member">Member</option>
+          <option value="owner">Owner</option>
+        </select>
+        {% endcall %}
+        <button class="btn btn-primary" type="submit">Invite</button>
+        <p class="mb-0" role="alert" data-message></p>
+      </form>
+      <div class="invited" id="invited" role="status" hidden>
+        <p class="text-break">
+          <span class="fw-semibold" id="invited-email"></span>
+          You can also send this link yourself. It is shown only now.
+        </p>
+        <div class="d-flex gap-2">
+          <input class="form-control" id="invite-link" aria-label="Invite link" readonly>
+          <button class="btn btn-outline-secondary" type="button" id="copy">{{ icon("copy", 16) }} <span id="copy-label">Copy</span></button>
+        </div>
+      </div>
+    </section>
+    <section class="panel">
+      <form class="form align-items-start" id="name-form" method="post">
+        <div class="w-100">{{ ui.field("name", "Team name", attributes='maxlength="100" required') }}</div>
+        {{ ui.formSave("Save name") }}
+      </form>
+    </section>
+  </div>
+</div>
+{% endblock %}
